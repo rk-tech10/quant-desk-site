@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quant Desk – NSE stock research</title>
+<meta name="theme-color" content="#12303a"><link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-apple.png">
+<style>
+:root{--ink:#12202a;--mut:#5b6b75;--bg:#eef2f4;--card:#fff;--ln:#d5dde2;--ac:#0e6b63;--ac2:#e8f3f1;--bad:#a63a3a;--ok:#1f7a4d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:#12303a;color:#fff;padding:28px 20px 0}
+.w{max-width:1080px;margin:0 auto}
+h1{font:600 30px/1.2 Georgia,"Iowan Old Style",serif;margin:0}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}.brand{display:flex;align-items:center;gap:12px}.mail{color:#b9cfd4;font-size:14px;text-decoration:none;border:1px solid #3d6068;padding:5px 12px;border-radius:99px}.mail:hover{color:#fff;border-color:#b9cfd4}header p{margin:0 0 18px;color:#b9cfd4;max-width:62ch}
+nav{display:flex;gap:4px;flex-wrap:wrap}nav button{background:none;border:0;color:#b9cfd4;font:inherit;padding:10px 16px;cursor:pointer;border-radius:8px 8px 0 0}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink);font-weight:600}
+nav button:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #5fb3a9;outline-offset:1px}
+main{padding:22px 20px 60px}section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{font:600 20px Georgia,serif;margin:0 0 10px}h3{font-size:15px;margin:14px 0 6px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+label{display:block;font-size:13px;color:var(--mut)}input,select{width:100%;padding:8px;border:1px solid var(--ln);border-radius:6px;font:inherit;margin-top:3px;background:#fff}
+.btn{background:var(--ac);color:#fff;border:0;padding:10px 18px;border-radius:8px;font:inherit;font-weight:600;cursor:pointer}.btn.s{background:var(--ac2);color:var(--ac)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:7px 9px;border-bottom:1px solid var(--ln);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--mut);font-weight:600}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}.two li{margin-bottom:6px}details summary{cursor:pointer}.tw{overflow-x:auto}nav{overflow-x:auto;flex-wrap:nowrap}nav button{white-space:nowrap}@media print{header,nav,.row,.btn{display:none!important}}.tw{overflow-x:auto}.pos{color:var(--ok)}.neg{color:var(--bad)}
+.big{font:600 34px Georgia,serif}.pill{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--ac2);color:var(--ac);font-size:13px;margin:2px 4px 2px 0}.pill.warn{background:#f6e4e4;color:var(--bad)}
+canvas{width:100%;height:260px;border:1px solid var(--ln);border-radius:8px;background:#fff;margin-bottom:12px}
+.bar{height:8px;background:var(--ac2);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+.note{font-size:13px;color:var(--mut)}.msg{padding:10px 12px;border-radius:8px;background:#f6e4e4;color:var(--bad);margin-top:10px}
+ul{margin:6px 0;padding-left:20px}footer{font-size:12px;color:var(--mut);max-width:1080px;margin:0 auto;padding:0 20px 30px}
+@media(prefers-reduced-motion:no-preference){.card{animation:f .25s}@keyframes f{from{opacity:.4}}}
+</style></head><body>
+<header><div class="w"><div class="top"><div class="brand"><img src="icon-logo.png" alt="" width="46" height="46"><h1>Quant Desk</h1></div><a class="mail" href="mailto:gmailrk1@gmail.com">gmailrk1@gmail.com</a></div>
+<p>Deep, plain-language research on NSE stocks: strong points, weak points, valuation range and possible outcomes. Updated daily. For understanding businesses, not for trading signals.</p>
+<nav role="tablist"><button role="tab" aria-selected="true" data-t="d">Dashboard</button><button role="tab" aria-selected="false" data-t="r">Stock report</button><button role="tab" aria-selected="false" data-t="k">Stock screener</button><button role="tab" aria-selected="false" data-t="a">Backtest</button><button role="tab" aria-selected="false" data-t="s">Scorecard &amp; DCF</button><button role="tab" aria-selected="false" data-t="g">How it works</button><button id="inst" class="btn s" hidden style="margin:0 0 6px auto">Install app</button></nav></div></header>
+<main class="w">
+<section id="d" class="on"><div class="card"><h2>Data status</h2><p id="dstat" class="note">Loading data…</p>
+<details><summary class="note">Use your own files instead (optional)</summary><div class="g" style="margin-top:10px"><label>NIFTY index CSV (OHLC)<input type="file" id="uIdx" accept=".csv"></label><label>Fundamentals CSV (ticker, sector, cap, rg, eg, roe...)<input type="file" id="uFu" accept=".csv"></label></div><div class="row"><button class="btn s" id="uDemo">Try synthetic demo universe</button></div></details></div><div id="dOut"></div></section>
+<section id="r"><div class="card"><h2>Stock report</h2><p class="note">Pick any stock for a plain-language view of its strong points, weak points, valuation range and possible outcomes. Research only: not a buy or sell signal.</p>
+<div class="row"><label style="flex:1;min-width:220px">Symbol or company<input id="rIn" list="rList" placeholder="e.g. TCS" autocomplete="off"></label><button class="btn" id="rGo">Open report</button></div><datalist id="rList"></datalist><div id="rErr"></div></div><div id="rOut"></div></section>
+<section id="k"><div class="card"><div class="g"><label>Segment<select id="kSeg"><option value="">All</option><option>Large</option><option>Mid</option><option>Small</option><option>Micro</option><option>Other</option><option>SME</option></select></label><label>Industry<select id="kSec"><option value="">All</option></select></label><label>Show<select id="kMode"><option value="a">All ranked</option><option value="q">Quality compounders</option><option value="u">Undervalued candidates</option><option value="t">Possible value traps</option><option value="f">Red-flagged</option><option value="l">Limited data (not scored)</option></select></label><label>Rows<input id="kTop" type="number" value="25" min="5" max="500"></label></div></div><div id="kOut"></div></section>
+<section id="a">
+<div class="card"><h2>1. Choose a stock</h2><p class="note">Type an NSE symbol. Its price history loads automatically from the daily data (up to 10 years for the 750 largest stocks, about 2 years for the others) and the test runs.</p>
+<div class="row"><label style="flex:1;min-width:220px">Stock<input id="bPick" list="rList" placeholder="e.g. TCS" autocomplete="off"></label><button class="btn" id="bGo">Load and test</button></div><div id="bErr"></div><div id="dq"></div>
+<details style="margin-top:10px"><summary class="note">Or use your own CSV / demo data</summary><div class="row"><label>CSV file<input type="file" id="f" accept=".csv,.txt,.tsv"></label><button class="btn s" id="demo">Use synthetic demo data</button></div></details></div>
+<div class="card"><h2>2. Strategy: moving-average crossover</h2><div class="g">
+<label>Fast period<input id="fast" type="number" value="20" min="2"></label><label>Slow period<input id="slow" type="number" value="50" min="3"></label>
+<label>Type<select id="type"><option>SMA</option><option>EMA</option></select></label><label>Capital<input id="cap" type="number" value="1000000"></label>
+<label>Costs per side (bps)<input id="cost" type="number" value="10" min="0"></label><label>Slippage per side (bps)<input id="slip" type="number" value="5" min="0"></label></div>
+<p class="note">Long-only, all-in. Signals form at the close and fill at the next open. 100 bps = 1%.</p><div class="row"><button class="btn" id="run">Run analysis</button></div><div id="err"></div></div>
+<div id="out"></div></section>
+<section id="s"><div class="card"><h2>Scorecard &amp; valuation</h2><p class="note">Pick a stock and everything is filled in automatically from the daily data. Change any number to test your own view; the score and valuation update as you type. Blank means no data and is left out, not guessed.</p>
+<div class="row"><label style="flex:1;min-width:220px">Stock<input id="sPick" list="rList" placeholder="e.g. TCS" autocomplete="off"></label><button class="btn" id="sGo">Auto-fill</button></div><div id="sMsg"></div>
+<details style="margin-top:12px"><summary><b>Numbers used</b> (tap to edit; money in ₹ Cr, shares in Cr)</summary><div class="g" id="sf" style="margin-top:10px"></div></details>
+<div class="row"><button class="btn s" id="sc">Recalculate</button><button class="btn s" id="add">Add to watchlist</button></div><div id="serr"></div></div>
+<div id="sout"></div><div class="card"><h2>Watchlist (saved on this device)</h2><div class="tw" id="wl"></div></div></section>
+<section id="g"><div class="card"><h2>How it works</h2><ul>
+<li><b>Data:</b> a daily job downloads delayed Yahoo Finance prices and company figures for about 750 NSE stocks (Nifty Total Market) and publishes them with this page. The Dashboard shows the date of the latest prices.</li>
+<li><b>Stock report:</b> strong and weak points are rule-based comparisons with the company's industry peers. Valuation outcomes come from a rough DCF; history-based outcomes come from the stock's own last two years. None of these is a prediction.</li>
+<li><b>Score:</b> 0-100 research attractiveness from growth, profitability, balance sheet, cash flow, valuation, trend and more. Missing inputs are left out and the rest re-weighted, never invented. Red flags are listed separately so a high score cannot hide them.</li>
+<li><b>Moat, governance, ROCE, promoter pledge</b> are not in the free feed, so they show N/A until you add them in <code>overrides.csv</code> in the private repo.</li>
+<li><b>Segments</b> (Large, Mid, Small, Micro) are approximate, by market-cap rank.</li></ul>
+<p class="note">This tool helps you understand a business. It does not tell you what to buy or sell.</p></div></section>
+</main><footer>Educational analysis, not investment advice or a recommendation. Backtests rarely repeat live. Demo data is synthetic. Not a registered advisor.</footer>
+<script src="core.js"></script><script src="lab.js"></script><script src="app.js"></script><script src="ui2.js"></script></body></html>
